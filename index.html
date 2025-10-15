@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Happy Birthday, Rose! 🎉</title>
+  <meta name="description" content="A tiny, magical, mobile‑responsive birthday page for Rose with animations, confetti, and love." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&family=Great+Vibes&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1:#0f172a;
+      --bg2:#1e293b;
+      --accent:#f472b6;
+      --accent2:#60a5fa;
+      --glow:#fde68a;
+      --card:#111827d9;
+      --text:#f8fafc;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;}
+    body{
+      margin:0; color:var(--text); font-family:Poppins,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      background: radial-gradient(1200px 600px at 10% -10%, #1f2937 0%, transparent 60%),
+                  radial-gradient(1000px 600px at 110% 110%, #0b1220 0%, transparent 60%),
+                  linear-gradient(135deg, var(--bg1), var(--bg2));
+      overflow-x:hidden;
+    }
+    .stars{position:fixed; inset:0; pointer-events:none; z-index:0;}
+    .stars i{position:absolute; width:2px; height:2px; background:rgba(255,255,255,.8); border-radius:50%; opacity:.6; animation: twinkle 6s infinite ease-in-out;}
+    @keyframes twinkle{0%,100%{opacity:.2; transform:scale(.8)}50%{opacity:1; transform:scale(1.4)}}
+
+    header{position:relative; z-index:2; min-height:100svh; display:grid; place-items:center; padding:min(8vw,3rem) 1rem; text-align:center;}
+    .hero{max-width:900px; width:100%; background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02)); border:1px solid rgba(255,255,255,.08); backdrop-filter: blur(8px); border-radius:24px; padding:clamp(1rem,3vw,2rem); box-shadow:0 20px 60px rgba(0,0,0,.35);}
+    .ribbon{display:inline-block; margin-bottom:.75rem; padding:.35rem .8rem; border-radius:999px; font-size:.8rem; letter-spacing:.12em; text-transform:uppercase; background: linear-gradient(90deg,var(--accent),var(--accent2)); color:#0c111b; font-weight:800;}
+    h1{font-family:"Great Vibes", cursive; font-size:clamp(2.4rem, 8vw, 5rem); line-height:1.05; margin:.1rem 0 .25rem; text-shadow:0 2px 12px rgba(255,255,255,.2);}
+    .typed{font-weight:600; font-size:clamp(1rem,3.6vw,1.35rem); opacity:.95}
+    .cta{display:flex; gap:.75rem; justify-content:center; flex-wrap:wrap; margin:1.1rem 0 0}
+    button{appearance:none; border:0; cursor:pointer; font-weight:700; border-radius:14px; padding:.8rem 1.1rem; transition:.25s ease; position:relative;}
+    .primary{ background: linear-gradient(90deg, var(--accent), var(--accent2)); color:#0b1020; box-shadow:0 10px 24px rgba(99,102,241,.35)}
+    .primary:hover{ transform: translateY(-2px) scale(1.02) }
+    .ghost{ background:rgba(255,255,255,.06); color:var(--text); border:1px solid rgba(255,255,255,.18)}
+    .ghost:hover{background:rgba(255,255,255,.12)}
+
+    .floaters{position:fixed; inset:0; pointer-events:none; z-index:1}
+    .floater{position:absolute; width:18px; height:18px; opacity:.85; transform:translateY(-10vh) scale(.9); animation: fall linear forwards; filter:drop-shadow(0 4px 8px rgba(0,0,0,.25))}
+    .heart{ background: radial-gradient(circle at 30% 30%, #fff 0 20%, transparent 21%), radial-gradient(circle at 70% 30%, #fff 0 20%, transparent 21%), linear-gradient(#fff 0 0); clip-path: path("M 9 16 C 9 16 0 10 0 5 A 5 5 0 0 1 9 4 A 5 5 0 0 1 18 5 C 18 10 9 16 9 16 Z"); }
+    .petal{ background: radial-gradient(circle at 30% 30%, #fff8 0 20%, transparent 21%), linear-gradient(180deg, #fca5a5, #f472b6); border-radius: 60% 40% 60% 40% / 60% 60% 40% 40%; }
+    @keyframes fall{to{ transform: translateY(110vh) rotate(360deg) scale(1); opacity:.95 }}
+
+    dialog{ border:none; border-radius:16px; padding:0; width:min(680px, 92vw); background:#0b1220; color:var(--text); box-shadow:0 30px 90px rgba(0,0,0,.6); }
+    .modal-header{display:flex; justify-content:space-between; align-items:center; padding:1rem 1.25rem; border-bottom:1px solid rgba(255,255,255,.08)}
+    .modal-body{padding:1.25rem;}
+    .close{ background:transparent; border:1px solid rgba(255,255,255,.18); color:var(--text); border-radius:10px; padding:.45rem .7rem; cursor:pointer }
+    @media (prefers-reduced-motion: reduce){*{ animation-duration:.001ms !important; animation-iteration-count: 1 !important; transition:none !important; scroll-behavior:auto !important } .floaters, .stars{ display:none }}
+  </style>
+</head>
+<body>
+  <div class="stars" aria-hidden="true" id="stars"></div>
+  <div class="floaters" aria-hidden="true" id="floaters"></div>
+  <header>
+    <div class="hero">
+      <span class="ribbon">Birthday mode: ON ✨</span>
+      <h1>Happy Birthday, Rose! 🥳</h1>
+      <p class="typed" id="typed">Loading magic…</p>
+      <div class="cta">
+        <button class="primary" id="magicBtn">Make it magical ✨</button>
+        <button class="ghost" id="openLetter">Open a birthday note 💌</button>
+      </div>
+    </div>
+  </header>
+  <canvas id="confetti" style="position:fixed; inset:0; pointer-events:none; z-index:3"></canvas>
+  <dialog id="letter">
+    <div class="modal-header">
+      <strong>For Rose</strong>
+      <button class="close" id="closeLetter">Close</button>
+    </div>
+    <div class="modal-body">
+      <p style="font-size:1.05rem; line-height:1.6; margin:.25rem 0 1rem">
+        Hey Rose — wishing you a day that feels like a long exhale: bright, easy, and full of your people.
+        May your playlist hit perfect, your cake be reckless, and your next year surprise you in all the generous ways. 
+        Stay wildly you. 💖
+      </p>
+      <p style="opacity:.8; margin:0">— With love</p>
+    </div>
+  </dialog>
+  <script>
+    const lines = ["Today’s forecast: confetti with a chance of cake.","May your joy be loud and your worries on mute.","Another lap around the sun, still shining brighter."];
+    const typedEl = document.getElementById('typed');
+    let li = 0, ci = 0, deleting = false;
+    function typeLoop(){
+      const text = lines[li];
+      typedEl.textContent = deleting ? text.slice(0, ci--) : text.slice(0, ci++);
+      if(!deleting && ci === text.length + 1){ setTimeout(()=> deleting = true, 900); }
+      if(deleting && ci === 0){ deleting = false; li = (li+1) % lines.length; }
+      setTimeout(typeLoop, deleting ? 40 : 60);
+    }
+    typeLoop();
+
+    const stars = document.getElementById('stars');
+    const starCount = Math.min(160, Math.floor(window.innerWidth/6));
+    for(let i=0;i<starCount;i++){
+      const s = document.createElement('i');
+      s.style.left = Math.random()*100 + 'vw';
+      s.style.top = Math.random()*100 + 'vh';
+      s.style.animationDelay = (Math.random()*6).toFixed(2)+'s';
+      s.style.opacity = (0.2 + Math.random()*0.8).toFixed(2);
+      s.style.transform = `scale(${0.6 + Math.random()*1.2})`;
+      stars.appendChild(s);
+    }
+
+    const floaters = document.getElementById('floaters');
+    function spawnFloater(){
+      const el = document.createElement('div');
+      el.className = 'floater ' + (Math.random() < .5 ? 'petal' : 'heart');
+      const size = 12 + Math.random()*22;
+      el.style.width = el.style.height = size + 'px';
+      el.style.left = Math.random()*100 + 'vw';
+      el.style.animationDuration = (6 + Math.random()*6) + 's';
+      el.style.animationDelay = (Math.random()*1.5) + 's';
+      el.style.opacity = (.6 + Math.random()*0.35).toFixed(2);
+      floaters.appendChild(el);
+      setTimeout(()=> el.remove(), 13000);
+    }
+    let rain = setInterval(spawnFloater, 500);
+
+    const letter = document.getElementById('letter');
+    const openLetter = document.getElementById('openLetter');
+    const closeLetter = document.getElementById('closeLetter');
+    openLetter.addEventListener('click', ()=> letter.showModal());
+    closeLetter.addEventListener('click', ()=> letter.close());
+    letter.addEventListener('click', (e)=>{
+      const rect = letter.getBoundingClientRect();
+      const inDialog = e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom;
+      if(!inDialog) letter.close();
+    });
+
+    const canvas = document.getElementById('confetti');
+    const ctx = canvas.getContext('2d');
+    let confettiPieces = [];
+    function resize(){ canvas.width = innerWidth; canvas.height = innerHeight; }
+    addEventListener('resize', resize); resize();
+
+    function burst(x = innerWidth/2, y = innerHeight/3){
+      const colors = ['#f472b6','#60a5fa','#fbbf24','#34d399','#c084fc','#f87171'];
+      for(let i=0;i<180;i++){
+        const angle = Math.random()*Math.PI*2;
+        const speed = 2 + Math.random()*6;
+        confettiPieces.push({x,y,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed - 2,size:2 + Math.random()*4,rot:Math.random()*Math.PI,vr:(Math.random()-.5)*0.2,color:colors[(Math.random()*colors.length)|0],life:120 + Math.random()*80});
+      }
+    }
+    function tick(){
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      confettiPieces.forEach(p=>{
+        p.vy += 0.06; p.x += p.vx; p.y += p.vy; p.rot += p.vr; p.life -= 1;
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+        ctx.fillStyle = p.color; ctx.fillRect(-p.size/2, -p.size/2, p.size, p.size);
+        ctx.restore();
+      });
+      confettiPieces = confettiPieces.filter(p=> p.life>0 && p.y < canvas.height+40);
+      requestAnimationFrame(tick);
+    }
+    tick();
+
+    document.getElementById('magicBtn').addEventListener('click', (e)=>{
+      const rect = e.target.getBoundingClientRect();
+      const x = rect.left + rect.width/2; const y = rect.top + rect.height/2;
+      burst(x, y);
+      for(let i=0;i<12;i++) setTimeout(spawnFloater, i*80);
+    });
+
+    addEventListener('click', (e)=>{
+      if(e.target.closest('button,dialog')) return;
+      burst(e.clientX, e.clientY);
+    });
+  </script>
+</body>
+</html>
